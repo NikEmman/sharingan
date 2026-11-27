@@ -85,3 +85,14 @@ button:disabled {
   font-size: 11px;
   padding: 4px;
 }
+
+#record.on {
+  background-color: #e20d0d;
+  color: #fff;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 10px;
+  color: #777;
+}

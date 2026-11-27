@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Sharingan",
-  "version": "2.0",
-  "description": "Save the current tab as numbered steps: the page and every frame, with typed and selected values kept.",
+  "version": "3.0",
+  "description": "Save the current tab as numbered steps: the page and every frame, with typed and selected values kept. Record mode saves a step on each click.",
   "homepage_url": "https://github.com/NikEmman/sharingan",
 
   "icons": {
@@ -17,7 +17,23 @@
     "default_popup": "popup/popup.html"
   },
 
-  "permissions": ["activeTab", "downloads", "scripting", "notifications", "storage"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["content/capture.js", "lib/store.js", "lib/zip.js", "lib/steps.js", "background.js"]
+  },
+
+  "commands": {
+    "save-step": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Save a step now"
+    },
+    "toggle-recording": {
+      "suggested_key": { "default": "Alt+Shift+R" },
+      "description": "Start or stop recording the current tab"
+    }
+  },
+
+  "permissions": ["activeTab", "downloads", "scripting", "notifications", "storage", "webNavigation", "offscreen"],
 
   "host_permissions": ["<all_urls>"],
 

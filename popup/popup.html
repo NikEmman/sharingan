@@ -3,24 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="popup.css" />
+    <!-- Used only when no background script runs (Firefox before 121). -->
+    <script src="../content/capture.js" defer></script>
+    <script src="../lib/store.js" defer></script>
+    <script src="../lib/zip.js" defer></script>
+    <script src="../lib/steps.js" defer></script>
     <script src="popup.js" defer></script>
   </head>
   <body>
     <label for="session">Session folder</label>
     <input id="session" type="text" spellcheck="false" />
 
-    <label for="note">Note for this step (optional)</label>
+    <label for="note">Note for the next step (optional)</label>
     <input id="note" type="text" placeholder="e.g. typed 2516, clicked row 2516/10" />
 
     <label class="check"><input id="embed-css" type="checkbox" checked /> Embed stylesheets (page displays offline)</label>
+    <label class="check"><input id="zip" type="checkbox" checked /> Zip the session when recording stops</label>
 
     <div id="step"></div>
+    <button id="record">● Record</button>
     <button id="copy">Sharingan!</button>
     <div id="status"></div>
 
     <div class="row">
-      <button id="log" class="small">Download steps.txt</button>
+      <button id="log" class="small">Download steps</button>
       <button id="new-session" class="small">New session</button>
     </div>
+    <div id="keys" class="hint">Alt+Shift+S save a step · Alt+Shift+R record</div>
   </body>
 </html>
